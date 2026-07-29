@@ -23,23 +23,23 @@ Previously, I earned my bachelor's degree from the School of Life Sciences and T
 
 
 # News
-- *2026.03* &nbsp;🚀 Our paper **Bridging genetic and chemical screens from molecular representation to phenotype modeling** accepted in principle at `Cell` 🎉
-- *2025.10* &nbsp;🚀 Our paper **“Cell Decoder: decoding cell identity with multi-scale explainable deep learning”** has been **accepted at _Genome Biology_** 🎉  
-- *2024.12*: &nbsp;🚀 Our Paper "DUSTED: Dual-attention Enhanced Spatial Transcriptomics Denoiser" has been accepted by AAAI-2025 and selected as Oral pre.
+- *2026.07* &nbsp;🚀 Our paper [**UniPert-G2CP bridges genetic and chemical screens from molecular representation to phenotype modeling**](https://www.cell.com/cell/fulltext/S0092-8674(26)00654-9) has been published online in *Cell* 🎉
+- *2025.10* &nbsp;🚀 Our paper [**“Cell Decoder: decoding cell identity with multi-scale explainable deep learning”**](https://link.springer.com/article/10.1186/s13059-025-03832-y) has been **accepted at _Genome Biology_** 🎉  
+- *2024.12*: &nbsp;🚀 Our Paper [**DUSTED: Dual-attention Enhanced Spatial Transcriptomics Denoiser**](https://ojs.aaai.org/index.php/AAAI/article/view/32110) has been accepted by AAAI-2025 and selected as Oral pre.
 
 # Publications 
 
-- **DUSTED: Dual-attention Enhanced Spatial Transcriptomics Denoiser**
+- [**DUSTED: Dual-attention Enhanced Spatial Transcriptomics Denoiser**](https://ojs.aaai.org/index.php/AAAI/article/view/32110)
   <br>**Jun Zhu<sup>#,\*</sup>**, Yifu Li<sup>#</sup>, Zhenchao Tang<sup>#</sup>, et al.
   <br>*Proceedings of the AAAI Conference on Artificial Intelligence (**AAAI**), 2025* (Oral)
 
-- **Cell Decoder: Decoding cell identity with multi-scale explainable deep learning**
+- [**Cell Decoder: Decoding cell identity with multi-scale explainable deep learning**](https://link.springer.com/article/10.1186/s13059-025-03832-y)
   <br>**Jun Zhu<sup>#</sup>**, Zeyang Zhang<sup>#</sup>, Yujia Xiang<sup>#</sup>, et al.
   <br>*Genome Biology, 2025*
 
-- **Bridging genetic and chemical screens from molecular representation to phenotype modeling**
+- [**UniPert-G2CP bridges genetic and chemical screens from molecular representation to phenotype modeling**](https://www.cell.com/cell/fulltext/S0092-8674(26)00654-9)
   <br>Yiming Li, Min Zeng, **Jun Zhu**, Linjing Liu, Fang Wang, Longkai Huang, Fan Yang, Min Li<sup>\*</sup>, Jianhua Yao<sup>\*</sup>
-  <br>*Cell, 2026* (Accepted in Principle)
+  <br>*Cell, 2026* 
 
 # Honors and Awards
 - *2025.09* National Scholarship (Top 1%), Tsinghua university
