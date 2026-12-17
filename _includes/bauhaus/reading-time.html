@@ -1,0 +1,15 @@
+{%- comment -%}
+  Prints the estimated reading time in minutes for include.content (HTML).
+  number_of_words only splits on whitespace, so Chinese text barely counts.
+  cgi_escape turns every multi-byte character (CJK ideographs and full-width
+  punctuation are 3 bytes in UTF-8) into 9 characters, so the length gained
+  divided by 8 approximates the number of CJK characters. Two CJK characters
+  are counted as one word (about 440 characters or 220 words per minute).
+{%- endcomment -%}
+{%- assign rt_text = include.content | strip_html | normalize_whitespace -%}
+{%- assign rt_words = rt_text | number_of_words -%}
+{%- assign rt_escaped = rt_text | cgi_escape -%}
+{%- assign rt_cjk = rt_escaped.size | minus: rt_text.size | divided_by: 8 -%}
+{%- assign rt_units = rt_cjk | divided_by: 2 | plus: rt_words -%}
+{%- assign rt_minutes = rt_units | divided_by: 220.0 | ceil | at_least: 1 -%}
+{{- rt_minutes -}}

@@ -1,0 +1,65 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign k_note = 'note' | append: ui.sfx -%}
+{%- assign tones = "red,yellow,blue" | split: "," -%}
+{%- assign n_list = 0 -%}
+{%- for pub in site.data.publications -%}
+  {%- unless pub.image and pub.image != "" -%}{%- assign n_list = n_list | plus: 1 -%}{%- endunless -%}
+{%- endfor -%}
+<section class="section section--blue" id="publications" aria-labelledby="publications-title">
+  <div class="container">
+    {% include bauhaus/section-head.html id="publications" label=ui.pubs_label title=ui.pubs_title tone="light" chip="blue" %}
+    {%- comment -%} Papers with an image are shown as featured cards, the rest as a compact list below. {%- endcomment -%}
+    {%- for pub in site.data.publications %}
+    {%- if pub.image and pub.image != "" %}
+    {%- assign note = pub[k_note] | default: pub.note %}
+    <article class="card pub-feature reveal">
+      <figure class="pub-feature-media">
+        <img src="{{ pub.image | relative_url }}" alt="{{ ui.figure_from }} {{ pub.title | escape }}" loading="lazy">
+      </figure>
+      <div class="pub-feature-body">
+        <div class="pub-meta">
+          <span class="badge badge-red pub-flag">{{ ui.featured }}</span>
+          <span class="badge badge-yellow">{{ pub.venue | escape_once }}</span>
+          <span class="pub-year">{{ pub.year }}</span>
+          {%- if note and note != "" %}
+          <span class="badge badge-blue">{{ note | escape_once }}</span>
+          {%- endif %}
+        </div>
+        {% include bauhaus/pub-text.html pub=pub %}
+        {%- if pub.url and pub.url != "" %}
+        <a class="card-link" href="{{ pub.url }}" target="_blank" rel="noopener" aria-label="{{ ui.read_paper_aria }} {{ pub.title | escape }}"><span>{{ ui.read_paper }}</span>{% include bauhaus/icon.html name="external" %}</a>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endif %}
+    {%- endfor %}
+    {%- if n_list > 0 %}
+    <ol class="pub-list">
+      {%- assign n = 0 %}
+      {%- for pub in site.data.publications %}
+      {%- unless pub.image and pub.image != "" %}
+      {%- assign i = n | modulo: 3 %}
+      {%- assign n = n | plus: 1 %}
+      {%- assign note = pub[k_note] | default: pub.note %}
+      <li class="pub-row reveal">
+        <div class="pub-row-side bg-{{ tones[i] }}">
+          <span class="pub-row-year">{{ pub.year }}</span>
+          <span class="pub-row-venue">{{ pub.venue | escape_once }}</span>
+        </div>
+        <div class="pub-row-body">
+          {%- if note and note != "" %}
+          <div class="pub-meta"><span class="badge badge-red">{{ note | escape_once }}</span></div>
+          {%- endif %}
+          {% include bauhaus/pub-text.html pub=pub %}
+        </div>
+        {%- if pub.url and pub.url != "" %}
+        <span class="pub-row-go" aria-hidden="true">{% include bauhaus/icon.html name="external" %}</span>
+        {%- endif %}
+      </li>
+      {%- endunless %}
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+    <p class="pub-legend"><sup>#</sup> {{ ui.legend_equal }} &middot; <sup>*</sup> {{ ui.legend_corr }}</p>
+  </div>
+</section>

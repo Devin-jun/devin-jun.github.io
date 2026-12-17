@@ -1,0 +1,17 @@
+{%- if site.posts.size > 0 -%}
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign shown = site.posts.size | at_most: 3 -%}
+<section class="section section--blue blog-section" id="blog" aria-labelledby="blog-title">
+  <div class="container">
+    {% include bauhaus/section-head.html id="blog" label=ui.blog_label title=ui.blog_title tone="light" chip="blue" %}
+    <ul class="card-grid post-grid post-grid--n{{ shown }}">
+      {%- for post in site.posts limit: 3 %}
+      {% include bauhaus/post-card.html post=post index=forloop.index0 %}
+      {%- endfor %}
+    </ul>
+    <div class="blog-more reveal">
+      <a href="{{ '/blog/' | relative_url }}" class="btn btn-yellow btn-lg">{{ ui.all_posts }} {% include bauhaus/icon.html name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+{%- endif -%}

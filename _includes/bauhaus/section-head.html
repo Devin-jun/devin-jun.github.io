@@ -1,0 +1,7 @@
+<div class="section-head reveal{% if include.tone == 'light' %} section-head--light{% endif %}">
+  <span class="label label-chip{% if include.chip %} label-chip--{{ include.chip }}{% endif %}">{{ include.label }}</span>
+  <h2 id="{{ include.id }}-title">{{ include.title }}</h2>
+  {%- if include.sub %}
+  <p class="sub">{{ include.sub }}</p>
+  {%- endif %}
+</div>

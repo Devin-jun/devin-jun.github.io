@@ -1,0 +1,30 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign post = include.post -%}
+{%- assign i = include.index | default: 0 -%}
+{%- assign mask_i = i | modulo: 2 -%}
+{%- assign tone_i = i | modulo: 3 -%}
+{%- if post.external_url -%}{%- assign href = post.external_url -%}{%- else -%}{%- assign href = post.url | relative_url -%}{%- endif -%}
+{%- assign desc = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 140 -%}
+<li class="card post-card reveal">
+  <div class="post-card-media{% if mask_i == 0 %} post-card-media--circle{% endif %}" aria-hidden="true">
+    {%- if post.image %}
+    {%- if post.image contains '://' %}{% assign img = post.image %}{% else %}{% assign img = post.image | relative_url %}{% endif %}
+    <img src="{{ img }}" alt="" loading="lazy">
+    {%- else %}
+    <span class="post-ph post-ph--{{ tone_i }}"><span class="post-ph-a"></span><span class="post-ph-b"></span><span class="post-ph-c"></span></span>
+    {%- endif %}
+  </div>
+  <div class="card-body">
+    <p class="post-card-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: ui.date_fmt }}</time>
+      {%- for tag in post.tags limit: 2 %}
+      <span class="meta-sep" aria-hidden="true"></span><span>{{ tag | escape }}</span>
+      {%- endfor %}
+    </p>
+    <h3 class="post-card-title"{% if post.lang %} lang="{{ post.lang }}"{% endif %}><a href="{{ href }}"{% if post.external_url %} target="_blank" rel="noopener"{% endif %}>{{ post.title | escape }}</a></h3>
+    {%- if desc != "" %}
+    <p class="post-card-desc"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ desc | escape }}</p>
+    {%- endif %}
+    <span class="card-link" aria-hidden="true">{{ ui.read }} {% if post.external_url %}{% include bauhaus/icon.html name="external" %}{% else %}{% include bauhaus/icon.html name="arrow" %}{% endif %}</span>
+  </div>
+</li>

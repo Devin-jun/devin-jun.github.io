@@ -1,0 +1,81 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign profile = site.data.profile -%}
+{%- assign author = site.author -%}
+{%- assign name_parts = profile.name | default: author.name | split: " " -%}
+{%- assign k_eyebrow = 'eyebrow' | append: ui.sfx -%}
+{%- assign k_location = 'location' | append: ui.sfx -%}
+{%- assign k_keywords = 'keywords' | append: ui.sfx -%}
+{%- assign k_bio = 'bio' | append: ui.sfx -%}
+{%- assign eyebrow = profile[k_eyebrow] | default: profile.eyebrow -%}
+{%- assign location = profile[k_location] | default: profile.location -%}
+{%- assign keywords = profile[k_keywords] | default: profile.keywords -%}
+{%- assign bio = profile[k_bio] | default: profile.bio -%}
+{%- assign person = profile.name | default: author.name -%}
+{%- if ui.html_lang == "zh-CN" and profile.name_native -%}{%- assign person = profile.name_native -%}{%- endif -%}
+<section class="hero" id="about" aria-labelledby="about-title">
+  <div class="hero-left">
+    {%- if eyebrow %}
+    <p class="hero-eyebrow">{{ eyebrow | escape_once }}</p>
+    {%- endif %}
+    <h1 id="about-title" class="hero-name">
+      {%- for part in name_parts -%}
+        {%- if forloop.last and forloop.length > 1 -%}
+          <span class="blue">{{ part }}</span>
+        {%- else -%}
+          <span>{{ part }}</span>{% unless forloop.last %} {% endunless %}
+        {%- endif -%}
+      {%- endfor -%}
+    </h1>
+    {%- if profile.name_native %}
+    <p class="hero-native">
+      <span class="hero-native-mark" aria-hidden="true"></span>
+      <span lang="zh-CN" class="hero-native-name">{{ profile.name_native }}</span>
+      {%- if location %}
+      <span class="hero-location">{% include bauhaus/icon.html name="pin" %}{{ location | escape_once }}</span>
+      {%- endif %}
+    </p>
+    {%- endif %}
+    {%- if keywords and keywords.size > 0 %}
+    <ul class="hero-keywords" aria-label="{{ ui.research_focus }}">
+      {%- for kw in keywords %}
+      <li class="chip{% if forloop.last %} chip--yellow{% endif %}">{{ kw | escape_once }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if bio %}
+    <div class="hero-bio">
+      {%- for para in bio %}
+      {{ para | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="hero-ctas">
+      {%- if author.email %}
+      <a href="mailto:{{ author.email }}" class="btn btn-red btn-lg">{% include bauhaus/icon.html name="email" %}<span>{{ ui.email }}</span></a>
+      {%- endif %}
+      {%- if author.googlescholar %}
+      <a href="{{ author.googlescholar }}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">{% include bauhaus/icon.html name="scholar" %}<span>Google Scholar</span></a>
+      {%- endif %}
+      {%- if author.github %}
+      <a href="https://github.com/{{ author.github }}" class="btn btn-blue btn-lg" target="_blank" rel="noopener">{% include bauhaus/icon.html name="github" %}<span>GitHub</span></a>
+      {%- endif %}
+      {%- if author.linkedin %}
+      <a href="https://www.linkedin.com/in/{{ author.linkedin }}" class="btn btn-yellow btn-lg" target="_blank" rel="noopener">{% include bauhaus/icon.html name="linkedin" %}<span>LinkedIn</span></a>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-comp">
+      <span class="comp c1" aria-hidden="true"></span>
+      <span class="comp c2" aria-hidden="true"></span>
+      <span class="comp sq1" aria-hidden="true"></span>
+      <span class="comp sq2" aria-hidden="true"><span class="tri"></span></span>
+      <span class="comp c3" aria-hidden="true"></span>
+      {%- if author.avatar %}
+      <figure class="hero-portrait">
+        <img src="{{ author.avatar | relative_url }}" alt="{{ ui.portrait_alt | replace: '%name%', person | escape }}" width="1024" height="1024" fetchpriority="high">
+      </figure>
+      {%- endif %}
+    </div>
+  </div>
+</section>

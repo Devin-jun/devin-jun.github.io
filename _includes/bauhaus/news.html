@@ -1,0 +1,29 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign k_tag = 'tag' | append: ui.sfx -%}
+{%- assign k_text = 'text' | append: ui.sfx -%}
+{%- assign tones = "red,blue,yellow" | split: "," -%}
+{%- assign shapes = "circle,square,diamond" | split: "," -%}
+<section class="section section--news" id="news" aria-labelledby="news-title">
+  <div class="container">
+    {% include bauhaus/section-head.html id="news" label=ui.news_label title=ui.news_title %}
+    <ol class="news-list">
+      {%- for item in site.data.news %}
+      {%- assign i = forloop.index0 | modulo: 3 %}
+      {%- assign tag = item[k_tag] | default: item.tag %}
+      {%- assign body = item[k_text] | default: item.text %}
+      <li class="news-item reveal">
+        <span class="news-marker shape-{{ shapes[i] }} bg-{{ tones[i] }}" aria-hidden="true"></span>
+        <article class="news-card">
+          <div class="news-meta">
+            <span class="news-date">{{ item.date | escape_once }}</span>
+            {%- if tag and tag != "" %}
+            <span class="badge badge-{{ tones[i] }}">{{ tag | escape_once }}</span>
+            {%- endif %}
+          </div>
+          <div class="news-text rich">{{ body | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}</div>
+        </article>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

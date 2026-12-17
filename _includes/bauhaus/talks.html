@@ -1,0 +1,28 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign k_type = 'type' | append: ui.sfx -%}
+{%- assign k_event = 'event' | append: ui.sfx -%}
+{%- assign k_location = 'location' | append: ui.sfx -%}
+{%- assign tones = "red,yellow,blue" | split: "," -%}
+{%- assign shapes = "circle,diamond,square" | split: "," -%}
+<section class="section" id="talks" aria-labelledby="talks-title">
+  <div class="container">
+    {% include bauhaus/section-head.html id="talks" label=ui.talks_label title=ui.talks_title %}
+    <ol class="card-grid talk-grid">
+      {%- for talk in site.data.talks %}
+      {%- assign i = forloop.index0 | modulo: 3 %}
+      {%- assign location = talk[k_location] | default: talk.location %}
+      <li class="card talk-card reveal">
+        <div class="talk-header">
+          <span class="talk-marker shape-{{ shapes[i] }} bg-{{ tones[i] }}" aria-hidden="true"></span>
+          <span class="label talk-type">{{ talk[k_type] | default: talk.type | escape_once }}</span>
+        </div>
+        <p class="talk-date">{{ talk.date | escape_once }}</p>
+        <h3 class="talk-event">{{ talk[k_event] | default: talk.event | escape_once }}</h3>
+        {%- if location and location != "" %}
+        <p class="talk-location">{% include bauhaus/icon.html name="pin" %}<span>{{ location | escape_once }}</span></p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

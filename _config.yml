@@ -28,7 +28,7 @@ author:
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=kUAtbFkAAAAJ"
-  email            : "zhuj21@mails.tsinghua.edu.cn"
+  email            : "devinjzhu@outlook.com"
   researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -126,6 +126,13 @@ defaults:
     values:
       layout: default
       author_profile: true
+  # _posts (and _drafts): blog articles
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:year/:month/:title/
 
 
 # Sass/SCSS

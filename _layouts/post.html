@@ -1,0 +1,91 @@
+---
+layout: bauhaus
+---
+{%- assign tones = "red,blue,white" | split: "," -%}
+{%- capture minutes %}{% include bauhaus/reading-time.html content=content %}{% endcapture -%}
+<article class="post"{% if page.lang %} lang="{{ page.lang }}"{% endif %}>
+  <header class="post-hero">
+    <div class="container post-hero-inner">
+      <div class="post-hero-text">
+        <a href="{{ '/blog/' | relative_url }}" class="label label-chip post-chip">Blog</a>
+        <h1 class="post-title">{{ page.title | escape }}</h1>
+        {%- if page.description %}
+        <p class="post-dek">{{ page.description | strip_html | escape }}</p>
+        {%- endif %}
+        <div class="post-meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+          <span class="meta-sep" aria-hidden="true"></span>
+          <span>{% if page.external_url %}{{ page.source | default: "External article" | escape }}{% else %}{{ minutes | strip }} min read{% endif %}</span>
+          {%- if page.tags.size > 0 %}
+          <span class="meta-sep" aria-hidden="true"></span>
+          <ul class="tag-list" aria-label="Tags">
+            {%- for tag in page.tags %}
+            {%- assign t = forloop.index0 | modulo: 3 %}
+            <li><a class="badge badge-{{ tones[t] }}" href="{{ '/blog/' | relative_url }}?tag={{ tag | slugify | cgi_escape }}">{{ tag | escape }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+      </div>
+      <div class="geo-comp geo-comp--on-yellow" aria-hidden="true">
+        <span class="g1"></span><span class="g2"></span><span class="g3"></span><span class="g4"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-main">
+    {%- if page.image %}
+    {%- if page.image contains '://' %}{% assign cover = page.image %}{% else %}{% assign cover = page.image | relative_url %}{% endif %}
+    <figure class="post-cover">
+      <img src="{{ cover }}" alt="{{ page.image_alt | default: '' | escape }}">
+    </figure>
+    {%- endif %}
+    <div class="post-content">
+      {{ content }}
+    </div>
+    {%- if page.external_url %}
+    <p class="post-external">
+      <a class="btn btn-red btn-lg" href="{{ page.external_url }}" target="_blank" rel="noopener">{{ page.external_label | default: "Read the full article" | escape }} {% include bauhaus/icon.html name="external" %}</a>
+    </p>
+    {%- endif %}
+  </div>
+
+  <footer class="section section--muted post-end">
+    <div class="container">
+      {%- if page.tags.size > 0 %}
+      <div class="post-end-tags">
+        <span class="label">Tagged</span>
+        <ul class="tag-list">
+          {%- for tag in page.tags %}
+          <li><a class="chip tag-link" href="{{ '/blog/' | relative_url }}?tag={{ tag | slugify | cgi_escape }}">{{ tag | escape }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- if page.previous or page.next %}
+      <nav class="post-nav" aria-label="More posts">
+        {%- if page.previous %}
+        <a class="post-nav-card post-nav-card--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+          <span class="post-nav-dir"><span class="post-nav-mark shape-circle bg-red" aria-hidden="true"></span><span class="label">Older post</span></span>
+          <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+          <time class="post-nav-date" datetime="{{ page.previous.date | date_to_xmlschema }}">{{ page.previous.date | date: "%b %-d, %Y" }}</time>
+        </a>
+        {%- else %}
+        <span class="post-nav-spacer" aria-hidden="true"></span>
+        {%- endif %}
+        {%- if page.next %}
+        <a class="post-nav-card post-nav-card--next" href="{{ page.next.url | relative_url }}" rel="next">
+          <span class="post-nav-dir"><span class="label">Newer post</span><span class="post-nav-mark bg-blue" aria-hidden="true"></span></span>
+          <span class="post-nav-title">{{ page.next.title | escape }}</span>
+          <time class="post-nav-date" datetime="{{ page.next.date | date_to_xmlschema }}">{{ page.next.date | date: "%b %-d, %Y" }}</time>
+        </a>
+        {%- endif %}
+      </nav>
+      {%- endif %}
+      <div class="post-end-actions">
+        <a href="{{ '/blog/' | relative_url }}" class="btn btn-blue btn-lg">All posts {% include bauhaus/icon.html name="arrow" %}</a>
+        <a href="{{ '/feed.xml' | relative_url }}" class="btn btn-outline btn-lg">RSS feed</a>
+      </div>
+    </div>
+  </footer>
+</article>

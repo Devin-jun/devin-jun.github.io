@@ -1,0 +1,23 @@
+{%- comment -%}
+  One honor tile. include.honor is an item of _data/honors.yml, include.i its
+  position there (picks the icon colour), include.wall is true for the copies in
+  the scrolling wall (plain <div>/<p> since the wall is hidden from screen readers).
+{%- endcomment -%}
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign honor = include.honor -%}
+{%- assign k_title = 'title' | append: ui.sfx -%}
+{%- assign k_detail = 'detail' | append: ui.sfx -%}
+{%- assign detail = honor[k_detail] | default: honor.detail -%}
+{%- assign tones = "yellow,blue,red" | split: "," -%}
+{%- assign t = include.i | modulo: 3 -%}
+{%- if include.wall -%}{%- assign tag = "div" -%}{%- assign title_tag = "p" -%}{%- else -%}{%- assign tag = "li" -%}{%- assign title_tag = "h3" -%}{%- endif -%}
+<{{ tag }} class="honor-tile">
+  <span class="honor-icon honor-icon--{{ tones[t] }}" aria-hidden="true">{% include bauhaus/icon.html name="award" %}</span>
+  <div class="honor-tile-body">
+    <span class="label honor-date">{{ honor.date | escape_once }}</span>
+    <{{ title_tag }} class="honor-title">{{ honor[k_title] | default: honor.title | escape_once }}</{{ title_tag }}>
+    {%- if detail and detail != "" %}
+    <p class="honor-detail">{{ detail | escape_once }}</p>
+    {%- endif %}
+  </div>
+</{{ tag }}>

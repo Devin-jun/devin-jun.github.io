@@ -1,0 +1,37 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- comment -%}
+  The honors are shown twice: .honor-list is the real list (visually hidden while
+  the wall scrolls, shown as a grid in static mode or with reduced motion), and
+  .honor-wall is the decorative scrolling version, hidden from screen readers.
+  Each wall row holds every other honor and repeats it 4 times; the track slides
+  by half its width, so one half (2 repeats) must be wider than the viewport.
+{%- endcomment -%}
+<section class="section section--red honors-section" id="honors" aria-labelledby="honors-title" data-honor-wall>
+  <div class="container">
+    {% include bauhaus/section-head.html id="honors" label=ui.honors_label title=ui.honors_title tone="light" chip="red" %}
+    <ol class="honor-list">
+      {%- for honor in site.data.honors %}
+      {% include bauhaus/honor-tile.html honor=honor i=forloop.index0 %}
+      {%- endfor %}
+    </ol>
+  </div>
+  <div class="honor-wall reveal" aria-hidden="true">
+    {%- for r in (0..1) %}
+    <div class="honor-row honor-row--{{ r }}">
+      <div class="honor-track">
+        {%- for copy in (1..4) %}
+        {%- for honor in site.data.honors %}
+        {%- assign m = forloop.index0 | modulo: 2 %}
+        {%- if m == r %}
+        {% include bauhaus/honor-tile.html honor=honor i=forloop.index0 wall=true %}
+        {%- endif %}
+        {%- endfor %}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="container honor-wall-foot">
+    <button type="button" class="btn btn-outline honor-wall-toggle" data-label-grid="{{ ui.honors_view_all }}" data-label-flow="{{ ui.honors_resume }}">{{ ui.honors_view_all }}</button>
+  </div>
+</section>

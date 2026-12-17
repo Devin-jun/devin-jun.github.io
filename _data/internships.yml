@@ -1,0 +1,23 @@
+# Fields ending in _zh are shown on the Chinese homepage (/zh/); when one is
+# missing there, the English field is used instead.
+- period: "2024.05 – 2026.10"
+  role: "AI4Science Research Intern"
+  role_zh: "AI4Science 研究实习生"
+  org: "Tencent AI Lab"
+  org_zh: "腾讯 AI Lab"
+  location: "Shenzhen"
+  location_zh: "深圳"
+  bullets: []
+- period: "2021.04 – 2021.08"
+  role: "AI4Science Machine Learning Research Intern"
+  role_zh: "AI4Science 机器学习研究实习生"
+  org: "Baidu NLP Group"
+  org_zh: "百度自然语言处理部"
+  location: "Shanghai"
+  location_zh: "上海"
+  bullets:
+    - "Omics data modeling based on BERT and graph neural networks"
+    - "Development of clustering algorithms for nearly one million samples"
+  bullets_zh:
+    - "基于 BERT + 图神经网络的组学数据建模"
+    - "面向近百万级样本的聚类算法开发"

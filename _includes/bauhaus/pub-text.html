@@ -1,0 +1,12 @@
+{%- assign pub = include.pub -%}
+<h3 class="pub-title">
+  {%- if pub.url and pub.url != "" -%}
+  <a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title | escape_once }}</a>
+  {%- else -%}
+  {{ pub.title | escape_once }}
+  {%- endif -%}
+</h3>
+<p class="pub-authors">{{ pub.authors }}</p>
+{%- if pub.venue_full and pub.venue_full != "" %}
+<p class="pub-venue">{{ pub.venue_full | escape_once }}</p>
+{%- endif %}

@@ -1,0 +1,73 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign k_period = 'period' | append: ui.sfx -%}
+{%- assign k_degree = 'degree' | append: ui.sfx -%}
+{%- assign k_school = 'school' | append: ui.sfx -%}
+{%- assign k_department = 'department' | append: ui.sfx -%}
+{%- assign k_location = 'location' | append: ui.sfx -%}
+{%- assign k_detail = 'detail' | append: ui.sfx -%}
+{%- assign k_role = 'role' | append: ui.sfx -%}
+{%- assign k_org = 'org' | append: ui.sfx -%}
+{%- assign k_bullets = 'bullets' | append: ui.sfx -%}
+{%- assign markers = "circle,square,diamond" | split: "," -%}
+<section class="section section--muted" id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    {% include bauhaus/section-head.html id="experience" label=ui.exp_label title=ui.exp_title %}
+    <div class="exp-columns">
+      <div class="exp-col reveal">
+        <h3 class="exp-col-title"><span class="exp-col-mark shape-circle bg-red" aria-hidden="true"></span>{{ ui.education }}</h3>
+        <ol class="steps">
+          {%- for edu in site.data.education %}
+          {%- assign i = forloop.index0 | modulo: 3 %}
+          {%- assign department = edu[k_department] | default: edu.department %}
+          {%- assign location = edu[k_location] | default: edu.location %}
+          {%- assign detail = edu[k_detail] | default: edu.detail %}
+          <li class="step">
+            <span class="step-marker {{ markers[i] }}" aria-hidden="true"><span>{{ forloop.index }}</span></span>
+            <div class="step-card">
+              <span class="label step-period">{{ edu[k_period] | default: edu.period | escape_once }}</span>
+              <h4 class="step-title">{{ edu[k_degree] | default: edu.degree | escape_once }}</h4>
+              <p class="step-org">{{ edu[k_school] | default: edu.school | escape_once }}</p>
+              <p class="step-sub">
+                {%- if department and department != "" %}{{ department | escape_once }}{% endif -%}
+                {%- if department and department != "" and location and location != "" %} &middot; {% endif -%}
+                {%- if location and location != "" %}{{ location | escape_once }}{% endif -%}
+              </p>
+              {%- if detail and detail != "" %}
+              <p class="step-detail">{{ detail | escape_once }}</p>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+      <div class="exp-col reveal">
+        <h3 class="exp-col-title"><span class="exp-col-mark shape-square bg-blue" aria-hidden="true"></span>{{ ui.internships }}</h3>
+        <ol class="steps">
+          {%- for job in site.data.internships %}
+          {%- assign i = forloop.index0 | modulo: 3 %}
+          {%- assign location = job[k_location] | default: job.location %}
+          {%- assign bullets = job[k_bullets] | default: job.bullets %}
+          <li class="step">
+            <span class="step-marker {{ markers[i] }}" aria-hidden="true"><span>{{ forloop.index }}</span></span>
+            <div class="step-card">
+              <span class="label step-period">{{ job[k_period] | default: job.period | escape_once }}</span>
+              <h4 class="step-title">{{ job[k_role] | default: job.role | escape_once }}</h4>
+              <p class="step-org">{{ job[k_org] | default: job.org | escape_once }}</p>
+              {%- if location and location != "" %}
+              <p class="step-sub">{{ location | escape_once }}</p>
+              {%- endif %}
+              {%- if bullets and bullets.size > 0 %}
+              <ul class="square-list">
+                {%- for b in bullets %}
+                <li>{{ b | escape_once }}</li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

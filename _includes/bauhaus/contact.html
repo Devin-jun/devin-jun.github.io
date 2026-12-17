@@ -1,0 +1,27 @@
+{%- assign ui = site.data.i18n[page.lang] | default: site.data.i18n.en -%}
+{%- assign profile = site.data.profile -%}
+{%- assign author = site.author -%}
+{%- assign k_note = 'contact_note' | append: ui.sfx -%}
+{%- assign note = profile[k_note] | default: profile.contact_note -%}
+<section class="cta-section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="label label-chip">{{ ui.contact_label }}</span>
+      <h2 id="contact-title">{{ ui.contact_title }}</h2>
+      {%- if note %}
+      <p class="cta-note rich">{{ note | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}</p>
+      {%- endif %}
+      <div class="cta-buttons">
+        {%- if author.email %}
+        <a href="mailto:{{ author.email }}" class="btn btn-red btn-lg">{% include bauhaus/icon.html name="email" %}<span>{{ ui.email_me }}</span></a>
+        {%- endif %}
+        {%- if author.googlescholar %}
+        <a href="{{ author.googlescholar }}" class="btn btn-outline btn-lg" target="_blank" rel="noopener">{% include bauhaus/icon.html name="scholar" %}<span>Google Scholar</span></a>
+        {%- endif %}
+      </div>
+      {%- if author.email %}
+      <p class="cta-email"><a href="mailto:{{ author.email }}">{{ author.email }}</a></p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
